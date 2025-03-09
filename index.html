@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Usage Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>App Usage Dashboard</h1>
+            <div id="last-updated"></div>
+        </div>
+        
+        <div id="loading" class="card">
+            <div class="loader"></div>
+            <p style="text-align: center;">Loading your app usage data...</p>
+        </div>
+
+        <div id="dashboard-content" style="display: none;">
+            <div class="tabs">
+                <div class="tab active" data-tab="overview">Overview</div>
+                <div class="tab" data-tab="detailed">Detailed Analysis</div>
+                <div class="tab" data-tab="recommendations">Recommendations</div>
+                <div class="id-input">
+                    <label for="api-id">ID:</label>
+                    <input type="number" id="api-id" min="1" value="4">
+                    <button id="load-data">Load</button>
+                </div>
+            </div>
+            
+            <div id="overview" class="tab-content active">
+                <div class="stats-container">
+                    <div class="stat-card" style="background-color: #4caf50;">
+                        <h3>Total Apps</h3>
+                        <p id="total-apps">0</p>
+                    </div>
+                    <div class="stat-card" style="background-color: #2196f3;">
+                        <h3>Total Screen Time</h3>
+                        <p id="total-time">0h 0m</p>
+                    </div>
+                    <div class="stat-card" style="background-color: #f44336;">
+                        <h3>Addictive App Time</h3>
+                        <p id="addictive-time">0h 0m</p>
+                    </div>
+                    <div class="stat-card" style="background-color: #ff9800;">
+                        <h3>Productivity Score</h3>
+                        <p id="productivity-score">0%</p>
+                    </div>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="card">
+                        <h2>Time Distribution by Category</h2>
+                        <div class="chart">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Top 5 Apps by Usage</h2>
+                        <div class="chart">
+                            <canvas id="top-apps-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2>Productive vs. Addictive Time</h2>
+                    <div class="chart">
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="detailed" class="tab-content">
+                <div class="filters">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="productive">Productive</option>
+                        <option value="social">Social</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="system">System</option>
+                        <option value="addictive">Potentially Addictive</option>
+                    </select>
+                    <input type="text" id="app-search" placeholder="Search apps...">
+                    <select id="sort-by">
+                        <option value="time-desc">Time (High to Low)</option>
+                        <option value="time-asc">Time (Low to High)</option>
+                        <option value="name-asc">Name (A to Z)</option>
+                        <option value="name-desc">Name (Z to A)</option>
+                    </select>
+                </div>
+                
+                <div class="card">
+                    <h2>All Apps Usage</h2>
+                    <div style="overflow-x: auto;">
+                        <table id="apps-table">
+                            <thead>
+                                <tr>
+                                    <th>App Name</th>
+                                    <th>Category</th>
+                                    <th>Usage Time</th>
+                                    <th>% of Total</th>
+                                    <th>First Used</th>
+                                    <th>Last Used</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="recommendations" class="tab-content">
+                <div class="card">
+                    <h2>Usage Insights</h2>
+                    <div id="insights"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>Recommendations</h2>
+                    <div id="recommendations-list"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>Set Usage Goals</h2>
+                    <div class="goal-setting">
+                        <div style="margin-bottom: 15px;">
+                            <label for="goal-app">App to limit:</label>
+                            <select id="goal-app" style="margin-left: 10px;"></select>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label for="goal-time">Daily target (minutes):</label>
+                            <input type="number" id="goal-time" min="1" value="30" style="margin-left: 10px;">
+                        </div>
+                        <button id="set-goal">Set Goal</button>
+                    </div>
+                    <div id="current-goals" style="margin-top: 20px;">
+                        <h3>Current Goals</h3>
+                        <p id="no-goals" style="font-style: italic;">No goals set yet</p>
+                        <ul id="goals-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
